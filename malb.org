@@ -9066,17 +9066,25 @@ Spray is a speed reading mode.
 
 * E-Mail (Mu4e)
 
-We use Mu4e:
+We use Mu4e.
+
+Setup ==mailto:= handlers to use Mu4e.
 
 #+begin_src emacs-lisp
-(setq mail-user-agent 'mu4e-user-agent)
+(setq mail-user-agent 'mu4e-user-agent
+      message-mail-user-agent t)
 #+end_src
 
-We can then use the following =emacsmail= script as =mailto= handler
+and enforce it is loaded.
 
-#+begin_src sh :tangle no
-#!/bin/bash
-emacsclient -c --eval "(browse-url-mail \"$@\")"
+#+begin_src emacs-lisp
+(defun malb/mailto-ensure-mu4e (&rest _)
+  "Load mu4e before `message-mailto' composes a draft.
+The system `mailto:' handler calls `message-mailto', which dispatches
+through `mail-user-agent'; that only works once mu4e is loaded."
+  (require 'mu4e))
+
+(advice-add 'message-mailto :before #'malb/mailto-ensure-mu4e)
 #+end_src
 
 E-mail is fetched by [[http://isync.sourceforge.net/mbsync.html][mbsync]] and parsed by [[http://www.djcbsoftware.nl/code/mu/][mu]]. Then, we use [[http://www.djcbsoftware.nl/code/mu/mu4e.html][mu4e]]. See this [[https://martinralbrecht.wordpress.com/2016/05/30/handling-email-with-emacs/#more-1336][blog post]] for details.
