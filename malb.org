@@ -7835,6 +7835,14 @@ title."
 ** Markdown
 
 #+begin_src emacs-lisp
+(defun malb/company-math-mathmode (command &optional arg &rest _ignored)
+              (interactive (list 'interactive))
+              (cond ((eq command 'interactive)
+                     (company-begin-backend 'malb/company-math-mathmode))
+                    (t (if (texmathp)
+                           (company-math-symbols-latex command arg)
+                         (company-math-symbols-unicode command arg)))))
+
 (use-package markdown-ts-mode
   :ensure nil
   :preface (defvar malb/markdown.css
@@ -7867,14 +7875,6 @@ title."
          ("\\.mdx$" . markdown-ts-mode-x))
   :config (progn
             (require 'markdown-ts-mode-x)
-
-            (defun malb/company-math-mathmode (command &optional arg &rest _ignored)
-              (interactive (list 'interactive))
-              (cond ((eq command 'interactive)
-                     (company-begin-backend 'malb/company-math-mathmode))
-                    (t (if (texmathp)
-                           (company-math-symbols-latex command arg)
-                         (company-math-symbols-unicode command arg)))))
 
             (defun malb/company-markdown-setup ()
               (require 'texmathp nil)
