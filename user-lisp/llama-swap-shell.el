@@ -55,7 +55,7 @@
   "Check for image paths in PROMPT and return  base64 encoded images if so."
   (let (images)
     (with-temp-buffer
-      (insert prompt)
+      (insert (substring-no-properties prompt))
       (goto-char 0)
       (while (re-search-forward
               (rx (seq "/" (1+ not-newline) "/" (1+ not-newline) (or ".png" ".jpg" ".jpeg" ".webp")))
