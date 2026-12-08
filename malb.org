@@ -6392,6 +6392,9 @@ The Language Server Protocol (LSP) defines the protocol used between an editor o
          (eca-chat-mode . flyspell-mode)
          (eca-chat-mode . latex-to-svg-for-markdown-mode)
          (eca-chat-mode . malb/company-eca-setup))
+  :bind (:map eca-chat-mode-map
+         ("C-<return>" . eca-chat--key-pressed-return) ;; send query
+         ("<return>" . eca-chat--key-pressed-newline))  ;; insert newline
   :config
   (defun malb/company-eca-setup ()
     (require 'texmathp nil)
@@ -8058,6 +8061,7 @@ We add =README.txt= as the kind of file which wants ReST and use [[http://docuti
          ("M-<up>" . outline-move-subtree-up)
          ("M-<down>" . outline-move-subtree-down)
          ("C-c h ." . devdocs-browser-open)
+         ("C-<return>" . cdlatex-item)
          ("C-\\" . er/expand-region))
 
   :hook ((LaTeX-mode . electric-indent-local-mode)
@@ -8348,6 +8352,7 @@ We do fast mathematics entry using a mix of [[https://github.com/cdominik/cdlate
             (unbind-key "TAB" 'cdlatex-mode-map) ;; TeX-doc
             (unbind-key "'" 'cdlatex-mode-map)
             (unbind-key "`" 'cdlatex-mode-map)   ;; let each mode decide `
+            (unbind-key "C-<return>" 'cdlatex-mode-map) ;; bound locally where wanted (see tex block)
 
             (defun malb/apostrophe-dwim (arg)
               (interactive "P")
