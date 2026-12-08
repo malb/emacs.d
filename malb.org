@@ -13097,7 +13097,7 @@ Display buffer name in frame titles ([[https://github.com/wasamasa/dotemacs/blob
                 time))
 
             (doom-modeline-def-modeline 'pdf
-              '(bar workspace-name window-number modals matches buffer-info pdf-pages)
+              '(bar workspace-name window-number modals matches buffer-info reader-pages)
               '(compilation misc-info major-mode process vcs time))
 
 
